@@ -1,0 +1,18 @@
+[Unit]
+Description=Raspberry Pi GPIO Network Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pi-gpio-network-gateway
+ExecStart=/opt/pi-gpio-network-gateway/.venv/bin/python /opt/pi-gpio-network-gateway/app.py
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+Environment=PI_GPIO_GATEWAY_CONFIG=/opt/pi-gpio-network-gateway/config.json
+Environment=PI_GPIO_GATEWAY_LOG=/var/log/pi-gpio-network-gateway.log
+
+[Install]
+WantedBy=multi-user.target
+
